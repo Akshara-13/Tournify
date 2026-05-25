@@ -1,0 +1,79 @@
+GET http://localhost:3001/dashboard/tournaments
+###
+POST http://localhost:3001/users
+Content-Type:application/json
+
+{
+"user_name":"ram",
+"password":"ram@123",
+"role":"admin"}
+
+###
+GET http://localhost:3001/matches
+
+###
+GET http://localhost:3001/teams
+###
+GET http://localhost:3001/players
+###
+GET http://localhost:3001/notifications
+###
+GET http://localhost:3001/standings
+###
+GET http://localhost:3001/tournaments/2/standings
+###
+POST http://localhost:3001/tournaments
+Content-Type:application/json
+
+{
+  "tournament_name": "HYDERABAD CRICKET CHAMPIONS TROPHY",
+  "game_type": "Cricket",
+  "start_date": "2026-06-10",
+  "end_date": "2026-06-25",
+  "status": "UPCOMING"
+}
+###
+POST http://localhost:3001/matches
+Content-Type:application/json
+
+{
+  "tournament_id": 2,
+  "match_date": "2026-05-27 16:00:00",
+  "match_status": "SCHEDULED",
+  "winner_team_id": null,
+  "score_summary": null,
+  "team1_id": 10,
+  "team2_id": 5
+}
+###
+POST http://localhost:3001/teams
+Content-Type:application/json
+
+{
+  "team_name": "ROGUE MAVRICKS",
+  "created_at":"2026-05-24 14:15:00",
+  "tournament_id":2
+}
+###
+POST http://localhost:3001/players
+Content-Type:application/json
+
+{
+  "player_name":" Kane WIlliamson",
+  "team_id":3,
+  "position_role":"Batsman"
+}
+###
+PUT http://localhost:3001/match/9/result
+Content-Type:application/json
+
+{
+  "match_id":9,
+  "tournament_id": 3,
+  "match_date": "2026-05-27 16:00:00",
+  "match_status": "SCHEDULED",
+  "winner_team_id": null,
+  "score_summary": null,
+  "team1_id": 3,
+  "team2_id": 5
+}
